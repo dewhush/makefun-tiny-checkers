@@ -54,6 +54,12 @@ def ab(bd,sd,dp,al,be,nc):
  N[0]+=1
  if N[0]>BUD:raise TimeoutError
  if nc>=40:return 0
+ k=(bd,sd);e=TT.get(k)
+ if e and e[0]>=dp:
+  if e[2]==0:return e[1]
+  if e[2]==1 and e[1]>al:al=e[1]
+  if e[2]==2 and e[1]<be:be=e[1]
+  if al>=be:return e[1]
  ms=gen(bd,sd)
  if not ms:return -100000-dp
  if dp<=0:
@@ -65,12 +71,6 @@ def ab(bd,sd,dp,al,be,nc):
    if v>al:al=v
    if al>=be:break
   return be2
- k=(bd,sd);e=TT.get(k)
- if e and e[0]>=dp:
-  if e[2]==0:return e[1]
-  if e[2]==1 and e[1]>al:al=e[1]
-  if e[2]==2 and e[1]<be:be=e[1]
-  if al>=be:return e[1]
  bs=-10**9;fl=2
  for p,nb,c in od(ms,bd):
   v=-ab(nb,1-sd,dp-1,-be,-al,0 if c else nc+1)
@@ -92,7 +92,7 @@ def choose(pos,legal):
    for m in cand:
     nb,c=mp[m];v=-ab(nb,1-sd,dp-1,-10**9,10**9,0 if c else nc+1)
     if v>cv:cv=v;cur=m
-   bm=cur
+   bm=cur;cand=[bm]+[m for m in cand if m!=bm]
    if cv>90000:break
   except TimeoutError:break
  return bm
