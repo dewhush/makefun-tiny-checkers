@@ -85,6 +85,7 @@ def choose(pos,legal):
  for p,nb,c in gen(bd,sd):mp["".join(nm(x) for x in p)]=(nb,c)
  cand=[m for m in legal if m in mp]
  if not cand:return legal[0]
+ if len(cand)==1:return cand[0]
  TT.clear();bm=cand[0]
  for dp in range(1,13):
   N[0]=0;cur=None;cv=-10**9
